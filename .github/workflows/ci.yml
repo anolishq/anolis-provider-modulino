@@ -1,8 +1,5 @@
 name: CI
 
-# Self-contained: nothing here depends on anolishq's own workflows, actions or
-# secrets, so a provider started from this template builds and releases anywhere.
-
 on:
   push:
     branches: [main]
@@ -68,6 +65,8 @@ jobs:
             runner: ubuntu-24.04
           - arch: arm64
             runner: ubuntu-24.04-arm
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Toolchain
@@ -83,6 +82,7 @@ jobs:
             echo "::error::the release binary links shared libraries"
             exit 1
           fi
+          cp "$bin" .
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
@@ -91,6 +91,23 @@ jobs:
       # The release artifact under the harness, not only the debug build.
       - name: Conformance against the static binary
         run: python scripts/conformance.py "target/$(uname -m)-unknown-linux-musl/release/anolis-provider-modulino"
+      - name: Read the package version
+        id: version
+        run: python -c 'import tomllib; print("version=" + tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: anolis-provider-modulino-linux-${{ matrix.arch }}
+          path: anolis-provider-modulino
+          if-no-files-found: error
+
+  # Everything a release does with those binaries, except publishing it.
+  release-dry-run:
+    name: Release dry run
+    needs: static
+    uses: anolishq/.github/.github/workflows/provider-release.yml@b58b9bb03d10b2930fd752f9407aebdabb167bbc # v3
+    with:
+      version: ${{ needs.static.outputs.version }}
+      dry-run: true
 
   rename:
     name: Rename still builds
@@ -132,7 +149,7 @@ jobs:
   ok:
     name: ok
     if: always()
-    needs: [check, test, static, rename, docs]
+    needs: [check, test, static, release-dry-run, rename, docs]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

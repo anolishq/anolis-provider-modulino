@@ -6,8 +6,9 @@ top of modulino-driver, over a Linux I2C bus.
 ## Build / test
 
 - `just check` (rustfmt, clippy with `-D warnings`) and `just test` (unit tests, then the conformance harness against
-  the debug build in mock mode). CI also builds the static musl binary on x86_64 and arm64 and runs the harness
-  against it.
+  the debug build in mock mode). CI also builds the static musl binary on x86_64 and arm64, runs the harness
+  against it, and dry-runs the release with both.
+- A `v*` tag releases: `release.yml` builds, and `provider-release.yml` in anolishq/.github packages and publishes.
 - The required CI status check is the **`ok`** job; never merge red.
 - `scripts/conformance.py` requires the harness to pass with no skips beyond `EXPECTED_SKIPS`, each with its reason.
   The harness reads and calls the *first* device in `config/conformance.yaml` that declares signals or functions:
