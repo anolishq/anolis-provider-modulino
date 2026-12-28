@@ -1,7 +1,7 @@
 # anolis-provider-modulino dev commands. `check` + `test` are what CI's
 # check and test jobs run; python3 is needed for the conformance harness.
 
-harness_wheel := "https://github.com/anolishq/anolis-protocol/releases/download/v1.10.0/anolis_protocol-1.10.0-py3-none-any.whl"
+harness_wheel := "https://github.com/anolishq/anolis-protocol/releases/download/v1.11.0/anolis_protocol-1.11.0-py3-none-any.whl"
 
 # List available recipes
 default:
