@@ -14,8 +14,9 @@ supports are on order, and both layers under it are unverified on hardware:
   and are themselves unverified on hardware.
 
 What the tests and the conformance harness do show, against the simulated
-boards: the provider speaks ADPP correctly (anolis-protocol 1.10.0 harness at
-level 2, which reads and calls the first configured board, the motors); it
+boards: the provider speaks ADPP correctly (anolis-protocol 1.11.0 harness at
+level 2, which reads and calls the first configured board, the motors, and
+checks on the latch relay that a call with an expired deadline does nothing); it
 routes through a hub port; it reports a board that does not answer as
 `UNREACHABLE` and connects it again; it connects a pressure, light or movement
 sensor only once the sensor has a sample; it writes each output's safe state at

@@ -12,7 +12,8 @@ top of modulino-driver, over a Linux I2C bus.
 - The required CI status check is the **`ok`** job; never merge red.
 - `scripts/conformance.py` requires the harness to pass with no skips beyond `EXPECTED_SKIPS`, each with its reason.
   The harness reads and calls the *first* device in `config/conformance.yaml` that declares signals or functions:
-  keep a board first that has signals, a function with required arguments and one without (motors).
+  keep a board first that has signals, a function with required arguments and one without (motors). The expired-deadline
+  probe in `config/conformance.toml` names the latch relay, `latch0`.
 
 ## Design rules
 
