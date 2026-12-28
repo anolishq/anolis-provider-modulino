@@ -7,7 +7,7 @@ on top of [modulino-driver](https://github.com/CameronBrooks11/modulino-driver),
 a `no_std` Rust driver for the boards, and talks to them over a Linux I2C bus.
 
 > **Status: unreleased, and not yet run on hardware.** It passes the
-> anolis-protocol 1.10.0 conformance harness at level 2 in mock mode, against
+> anolis-protocol 1.11.0 conformance harness at level 2 in mock mode, against
 > modulino-driver's simulated boards. Neither modulino-driver nor this provider
 > has been run on a Modulino board yet; see
 > [docs/hardware.md](docs/hardware.md#hardware-status). Which boards have run on

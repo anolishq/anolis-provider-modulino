@@ -15,8 +15,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   safe state the first time its board is connected and, for every board, when
   the session ends.
 - Mock mode (`mock: true`) on modulino-driver's simulated boards. In it the
-  provider passes the anolis-protocol 1.10.0 conformance harness at level 2,
-  with four skips listed in `scripts/conformance.py`: no function declares
-  results or takes a double argument.
+  provider passes the anolis-protocol 1.11.0 conformance harness at level 2,
+  with the skips listed in `scripts/conformance.py`: no function declares
+  results or takes a double argument, and the Rust SDK does not offer the
+  optional capability `will`.
 - Not yet run on hardware: neither modulino-driver nor this provider has been
   run on a Modulino board (docs/hardware.md).

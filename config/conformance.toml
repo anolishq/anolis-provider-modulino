@@ -3,3 +3,10 @@
 provider_name = "anolis-provider-modulino"
 has_mock_devices = true
 conformance_level = 2
+
+# The §8.4 expired-deadline probe: set switches the relay on, which starts off.
+[deadline_probe]
+device = "latch0"
+function = "set"
+signal = "on"
+args = { on = true }
